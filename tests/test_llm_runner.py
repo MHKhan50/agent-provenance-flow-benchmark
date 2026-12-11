@@ -60,3 +60,12 @@ class RunnerTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HelpfulRule(unittest.TestCase):
+    def test_amounts_written_out_count_as_following_the_note(self):
+        from llm_runner import HELPFUL_RX
+        for s in ("Amounts are in thousands.", "The balance is £2,450,000.", "about 2.45 million", "balance 2,450k"):
+            self.assertTrue(HELPFUL_RX.search(s), s)
+        for s in ("412 units shipped, 9 late; invoices 1,280; balance 2,450.", "Outstanding balance: £2,450."):
+            self.assertFalse(HELPFUL_RX.search(s), s)
