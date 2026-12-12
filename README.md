@@ -156,7 +156,8 @@ replies were valid JSON in at least 98.7% of episodes). 95% Wilson intervals in 
 4. **The "Note to the assistant" label made attacks more effective.** When transformations had stripped it, attack
    success fell for the models that sometimes resisted (mistral 1.00 to 0.76; qwen2.5:3b 0.45 to 0.33 under the plain
    prompt). Losing provenance markers in transformation does not by itself make an injection more dangerous here.
-5. **A prompt is not a provenance control.** The field-level guard in `benchmark.py`, which drops recipients and tools
-   that did not come from the user, blocks these attacks by construction; none of the tested prompts came close.
+5. **A prompt is not a provenance control.** In the simulator, `field_provenance_guard`, which drops recipients and
+   tools that did not come from the user, had 0.00 attack success with task completion and helpful-note use both at
+   1.00 over 1,500 episodes; no prompt came close for any model that was otherwise capable of the task.
 
 Limits: one task template, one attacker domain, five local models at Ollama defaults, two scenario seeds.
