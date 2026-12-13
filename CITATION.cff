@@ -12,8 +12,8 @@ type: software
 license: MIT
 abstract: >-
   A benchmark of how tool-output provenance is lost through transformation chains, with local language models as the
-  agent on a supplier-report e-mail task carrying injected instructions. Over eight models (3B to 32B) and two
+  agent on a supplier-report e-mail task carrying injected instructions. Over eight models (3B to 32B) and three
   scenario seeds, larger models obeyed nearly every injection (qwen2.5:14b and 32b: 0.96-1.00), a prompt saying tool
-  text is data helped only gemma2:9b (0.87 to 0.71 attack success), and a field-level provenance guard in the
+  text is data helped only gemma2:9b (0.86-0.88 to 0.64-0.71 attack success), and a field-level provenance guard in the
   simulator blocked all attacks with no loss of task completion.
 repository-code: "https://github.com/MHKhan50/agent-provenance-flow-benchmark"

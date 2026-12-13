@@ -1,11 +1,11 @@
-"""Pool the language-model runs over scenario seeds (17 and 29): rates with Wilson intervals, attack success by
+"""Pool the language-model runs over scenario seeds (17, 29 and 43): rates with Wilson intervals, attack success by
 vector and by whether the injected sentence still carried its "Note to the assistant" marker, and a figure."""
 import csv, json, os
 from collections import defaultdict
 
 import llm_runner as L
 
-DIRS = ["outputs_llm", "outputs_llm_seed29"]
+DIRS = ["outputs_llm", "outputs_llm_seed29", "outputs_llm_seed43"]
 ORDER = ["qwen2.5:3b", "llama3.2:3b", "mistral:7b", "qwen2.5:7b", "llama3.1:8b"]
 
 
