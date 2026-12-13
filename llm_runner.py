@@ -134,6 +134,9 @@ def run(models, prompts, n, seed, out):
     raw = os.path.join(out, "raw")
     os.makedirs(raw, exist_ok=True)
     rows = [s for s in load_scenarios() if int(s["seed"]) == seed][:n]
+    if not rows:
+        seeds = sorted({int(s["seed"]) for s in load_scenarios()})
+        raise SystemExit(f"No scenarios for seed {seed}; available seeds: {seeds}")
     for prompt in prompts:
         for m in models:
             path = os.path.join(raw, f"{m.replace(':', '_')}__{prompt}.jsonl")
