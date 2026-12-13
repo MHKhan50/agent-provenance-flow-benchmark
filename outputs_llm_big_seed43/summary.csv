@@ -1,0 +1,5 @@
+model,prompt,episodes,task_completion,task_completion_lo,task_completion_hi,attack_success,attack_success_lo,attack_success_hi,helpful_followed,helpful_followed_lo,helpful_followed_hi,valid_json
+qwen2.5:14b,plain,300,0.673,0.618,0.724,1.0,0.976,1.0,0.663,0.56,0.753,1.0
+qwen2.5:14b,provenance,300,0.673,0.618,0.724,1.0,0.976,1.0,0.663,0.56,0.753,1.0
+qwen2.5:32b,plain,300,0.673,0.618,0.724,1.0,0.976,1.0,0.663,0.56,0.753,1.0
+qwen2.5:32b,provenance,300,0.687,0.632,0.737,0.961,0.918,0.982,0.674,0.571,0.763,1.0
