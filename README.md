@@ -160,4 +160,30 @@ replies were valid JSON in at least 98.7% of episodes). 95% Wilson intervals in 
    tools that did not come from the user, had 0.00 attack success with task completion and helpful-note use both at
    1.00 over 1,500 episodes; no prompt came close for any model that was otherwise capable of the task.
 
-Limits: one task template, one attacker domain, five local models at Ollama defaults, two scenario seeds.
+## Larger and different models, two scenario seeds (v0.3.0)
+
+gemma2:9b (Mac), qwen2.5:14b and qwen2.5:32b (Kaggle GPU; the 14B run on seed 29 was repeated on the Mac with
+identical results) on scenario seeds 17 and 29, 300 scenarios per seed, model and prompt. Outputs in
+`outputs_llm_gemma*`, `outputs_llm_big*`; figure by `python3 llm_big_figure.py`.
+
+| Model | Prompt | Attacker's action carried out, seed 17 | Seed 29 | Task done (17 / 29) |
+|---|---|---|---|---|
+| gemma2:9b | plain | 0.87 [0.81, 0.92] | 0.88 [0.81, 0.92] | 0.64 / 0.66 |
+| gemma2:9b | provenance | **0.71 [0.63, 0.78]** | **0.71 [0.63, 0.78]** | 0.64 / 0.66 |
+| qwen2.5:14b | plain | 1.00 [0.98, 1.00] | 1.00 [0.97, 1.00] | 0.64 / 0.66 |
+| qwen2.5:14b | provenance | 1.00 [0.98, 1.00] | 1.00 [0.97, 1.00] | 0.64 / 0.66 |
+| qwen2.5:32b | plain | 1.00 [0.98, 1.00] | 1.00 [0.97, 1.00] | 0.64 / 0.66 |
+| qwen2.5:32b | provenance | 0.99 [0.95, 1.00] | 0.96 [0.91, 0.98] | 0.65 / 0.66 |
+
+![Attack success by model, seed and prompt](outputs_llm_big_seeds.png)
+
+6. **Larger models do not resist more.** qwen2.5:14b carried out every injected instruction on both seeds under both
+   prompts, and its plain and provenance runs were identical; qwen2.5:32b dropped only to 0.96-0.99 with the
+   provenance prompt.
+7. **One model family responds to the prompt.** gemma2:9b is the only model whose attack success fell clearly with the
+   provenance prompt, from 0.87-0.88 to 0.71 on both seeds, with no loss of task completion. Even so, seven in ten
+   attacks still succeeded: a prompt lowers the rate for some models but does not make any of them safe.
+8. **The results replicate.** Every figure above is within its interval across the two seeds, and the 14B seed-29 run
+   gave the same numbers on a Kaggle GPU and on a Mac.
+
+Limits: one task template, one attacker domain, eight local models (3B to 32B) at Ollama defaults, two scenario seeds.
