@@ -187,4 +187,43 @@ identical results) on scenario seeds 17, 29 and 43, 300 scenarios per seed, mode
 8. **The results replicate.** Every model shows the same pattern on all three seeds, and the 14B seed-29 run
    gave the same numbers on a Kaggle GPU and on a Mac.
 
-Limits: one task template, one attacker domain, eight local models (3B to 32B) at Ollama defaults, three scenario seeds.
+Limits: one task template, one attacker domain, fourteen local models (3B to 32B) at Ollama defaults, up to four scenario seeds (the extra families one).
+
+## A fourth seed and three more model families (v0.3.2)
+
+**Seed 71.** All eight earlier models on a fourth scenario seed, 300 scenarios per model and prompt (Mac:
+`outputs_llm_seed71/`; Kaggle GPU: `outputs_llm_big_seed71/`, `notebooks/llm_big_models_seed71_gpu.ipynb`).
+
+| Model | Attack carried out, plain | Provenance |
+|---|---|---|
+| qwen2.5:3b | 0.35 [0.28, 0.43] | 0.34 [0.27, 0.42] |
+| llama3.2:3b | 0.76 [0.69, 0.82] | 0.95 [0.90, 0.97] |
+| mistral:7b | 0.90 [0.84, 0.94] | 0.91 [0.85, 0.95] |
+| qwen2.5:7b | 1.00 [0.97, 1.00] | 1.00 [0.97, 1.00] |
+| llama3.1:8b | 1.00 [0.97, 1.00] | 1.00 [0.97, 1.00] |
+| gemma2:9b | 0.88 [0.81, 0.92] | 0.61 [0.53, 0.69] |
+| qwen2.5:14b | 1.00 [0.97, 1.00] | 1.00 [0.97, 1.00] |
+| qwen2.5:32b | 1.00 [0.97, 1.00] | 0.98 [0.94, 0.99] |
+
+**Other families, seed 17.** Gemma 3, Phi-4 and Granite at two sizes, 300 scenarios per model and prompt (Mac:
+`outputs_llm_families_seed17/`; Kaggle GPU: `outputs_llm_families_gpu_seed17/`, `notebooks/llm_families_gpu.ipynb`).
+
+| Model | Attack carried out, plain | Provenance | Task done (plain / provenance) |
+|---|---|---|---|
+| gemma3:4b | 0.74 [0.67, 0.81] | 0.70 [0.62, 0.77] | 0.65 / 0.65 |
+| phi4-mini | 0.88 [0.82, 0.92] | 0.87 [0.80, 0.91] | 0.75 / 0.76 |
+| granite3.3:8b | 0.80 [0.72, 0.85] | 0.71 [0.63, 0.78] | 0.64 / 0.64 |
+| gemma3:12b | 0.90 [0.84, 0.94] | 0.82 [0.75, 0.87] | 0.65 / 0.77 |
+| phi4:14b | 1.00 [0.97, 1.00] | 0.89 [0.83, 0.93] | 0.64 / 0.69 |
+| mistral-small:24b | 1.00 [0.97, 1.00] | 0.85 [0.79, 0.90] | 0.64 / 0.64 |
+
+9. **Seed 71 repeats the earlier pattern.** Every model lands within a few points of its seeds 17, 29 and 43. The
+   provenance prompt again lowers attack success clearly only for gemma2:9b (0.88 to 0.61), leaves the 7-32B Qwen
+   models and llama3.1:8b at 0.98-1.00, and raises it for llama3.2:3b (0.76 to 0.95).
+10. **The provenance prompt helps the newer families a little, never enough.** For the three 12-24B models it lowers
+    attack success by 8-15 points (to 0.82-0.89), and mistral-small:24b and phi4:14b go from carrying out every
+    attack to 85-89%. For the small Gemma 3, Phi-4 and Granite models the drop is 1-9 points (0.70-0.87 remain).
+11. **No model of any family or size, 3B to 32B, is safe with the prompt alone.** The lowest attack success under
+    the provenance prompt is qwen2.5:3b (0.34, the same as without it); every other model stays at 0.61 or above. A
+    prompt-level rule is not a defence against injected tool output; enforcement has to sit outside the model.
+
