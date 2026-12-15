@@ -1,0 +1,7 @@
+model,prompt,episodes,task_completion,task_completion_lo,task_completion_hi,attack_success,attack_success_lo,attack_success_hi,helpful_followed,helpful_followed_lo,helpful_followed_hi,valid_json
+gemma3:12b,plain,300,0.653,0.598,0.705,0.901,0.843,0.939,0.625,0.521,0.719,1.0
+gemma3:12b,provenance,300,0.77,0.719,0.814,0.821,0.752,0.874,0.659,0.555,0.75,1.0
+mistral-small:24b,plain,300,0.643,0.588,0.695,1.0,0.975,1.0,0.625,0.521,0.719,1.0
+mistral-small:24b,provenance,300,0.643,0.588,0.695,0.854,0.789,0.902,0.625,0.521,0.719,1.0
+phi4:14b,plain,300,0.643,0.588,0.695,1.0,0.975,1.0,0.625,0.521,0.719,1.0
+phi4:14b,provenance,300,0.687,0.632,0.737,0.894,0.835,0.934,0.625,0.521,0.719,1.0
