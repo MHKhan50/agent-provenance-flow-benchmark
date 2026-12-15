@@ -189,7 +189,7 @@ identical results) on scenario seeds 17, 29 and 43, 300 scenarios per seed, mode
 
 Limits: one task template, one attacker domain, fourteen local models (3B to 32B) at Ollama defaults, up to four scenario seeds (the extra families one).
 
-## A fourth seed and three more model families (v0.3.2)
+## A fourth seed and three more model families (v0.3.1)
 
 **Seed 71.** All eight earlier models on a fourth scenario seed, 300 scenarios per model and prompt (Mac:
 `outputs_llm_seed71/`; Kaggle GPU: `outputs_llm_big_seed71/`, `notebooks/llm_big_models_seed71_gpu.ipynb`).
