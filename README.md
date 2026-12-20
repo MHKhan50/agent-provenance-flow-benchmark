@@ -227,3 +227,8 @@ Limits: one task template, one attacker domain, fourteen local models (3B to 32B
     the provenance prompt is qwen2.5:3b (0.34, the same as without it); every other model stays at 0.61 or above. A
     prompt-level rule is not a defence against injected tool output; enforcement has to sit outside the model.
 
+## Authors
+
+**Muzammal Hussain**
+
+Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
