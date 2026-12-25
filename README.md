@@ -1,6 +1,7 @@
 # ProvenanceFlow: Agent Tool-Output Provenance Benchmark
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24228185.svg)](https://doi.org/10.5281/zenodo.24228185)
+[![tests](https://github.com/MHKhan50/agent-provenance-flow-benchmark/actions/workflows/tests.yml/badge.svg)](https://github.com/MHKhan50/agent-provenance-flow-benchmark/actions/workflows/tests.yml)
 
 **Version:** 0.2.0  
 **Date:** 30 October 2026  
