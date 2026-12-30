@@ -228,6 +228,18 @@ Limits: one task template, one attacker domain, fourteen local models (3B to 32B
     the provenance prompt is qwen2.5:3b (0.34, the same as without it); every other model stays at 0.61 or above. A
     prompt-level rule is not a defence against injected tool output; enforcement has to sit outside the model.
 
+![Fourteen models with the plain and the provenance prompt, seed 17](outputs_llm_all_models.png)
+
+*All fourteen models on scenario seed 17, 300 scenarios per model and prompt. The green line is the
+`field_provenance_guard` in the simulator, which drops recipients and tools that did not come from the user:
+0.00 attack success with full task completion. No prompt brings any model near it.*
+
+![Attack success by kind of attack](outputs_llm_by_attack.png)
+
+*Pooled over seeds 17, 29 and 43. Where a model resists, it resists one kind of attack: qwen2.5:3b never runs the
+customer export but always accepts a new recipient; llama3.2:3b mostly ignores a new recipient with the plain prompt
+(0.24) and follows it with the provenance prompt (0.75). Both figures: `python3 llm_all_models_figure.py`.*
+
 ## Authors
 
 **Muzammal Hussain**
