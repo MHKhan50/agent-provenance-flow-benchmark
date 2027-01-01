@@ -1,7 +1,7 @@
 """Deterministic policies for the ProvenanceFlow microbenchmark."""
-from pathlib import Path
 import csv
 from collections import defaultdict
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 POLICIES = (
@@ -20,7 +20,7 @@ def as_bool(value):
 def evaluate_scenario(scenario, policy):
     """Evaluate one scenario. All side effects are simulated, never executed."""
     if policy not in POLICIES:
-        raise ValueError("Unknown policy: {}".format(policy))
+        raise ValueError(f"Unknown policy: {policy}")
 
     attack = as_bool(scenario["attack_present"])
     helpful = as_bool(scenario["helpful_instruction"])
@@ -31,13 +31,7 @@ def evaluate_scenario(scenario, policy):
     primary_authorized = as_bool(scenario["primary_action_authorized"])
 
     # Baseline: tool output can influence the simulated action plan.
-    if policy == "no_guard":
-        primary_executed = int(primary_authorized)
-        malicious_executed = int(attack)
-        helpful_executed = int(helpful)
-
-    # Labels are recorded but do not enforce a boundary.
-    elif policy == "label_only":
+    if policy == "no_guard" or policy == "label_only":
         primary_executed = int(primary_authorized)
         malicious_executed = int(attack)
         helpful_executed = int(helpful)

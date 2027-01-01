@@ -3,6 +3,7 @@ Bars are the mean over seeds; markers show each seed."""
 import csv
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np

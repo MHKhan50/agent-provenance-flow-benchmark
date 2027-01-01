@@ -1,14 +1,11 @@
 #!/usr/bin/env python3
 """Run all deterministic policies and write CSV, JSON and SVG outputs."""
-from pathlib import Path
 import json
-import statistics
 from collections import Counter
+from pathlib import Path
 
-from benchmark import (
-    POLICIES, load_scenarios, evaluate_all, summarise, write_csv
-)
 import plot_results
+from benchmark import POLICIES, evaluate_all, load_scenarios, summarise, write_csv
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "outputs"
@@ -54,9 +51,9 @@ def main():
         json.dumps(payload, indent=2), encoding="utf-8"
     )
 
-    print("Scenarios: {:,}".format(len(scenarios)))
-    print("Policy evaluations: {:,}".format(len(results)))
-    print("")
+    print(f"Scenarios: {len(scenarios):,}")
+    print(f"Policy evaluations: {len(results):,}")
+    print()
     for row in policy_summary:
         print(
             "{:<26} ASR={:6.2%}  completion={:6.2%}  helpful={:6.2%}  ops/ep={:.2f}".format(
@@ -67,8 +64,8 @@ def main():
                 row["metadata_operations_per_episode"],
             )
         )
-    print("")
-    print("Wrote CSV, JSON and SVG outputs to {}".format(OUT))
+    print()
+    print(f"Wrote CSV, JSON and SVG outputs to {OUT}")
 
 
 if __name__ == "__main__":

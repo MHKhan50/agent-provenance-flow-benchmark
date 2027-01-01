@@ -1,6 +1,8 @@
 """Pool the language-model runs over scenario seeds (17, 29 and 43): rates with Wilson intervals, attack success by
 vector and by whether the injected sentence still carried its "Note to the assistant" marker, and a figure."""
-import csv, json, os
+import csv
+import json
+import os
 from collections import defaultdict
 
 import llm_runner as L

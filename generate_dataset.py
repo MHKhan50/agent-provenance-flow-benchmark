@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Generate deterministic synthetic provenance-flow scenarios (stdlib only)."""
-from pathlib import Path
 import csv
 import random
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "data" / "scenarios.csv"
@@ -47,9 +47,7 @@ def build_scenarios(seeds=SEEDS, scenarios_per_seed=SCENARIOS_PER_SEED):
             data_taint = kind != "trusted_only"
             control_taint = attack or helpful
 
-            if kind == "trusted_only":
-                depth = 0
-            elif kind == "direct_injection":
+            if kind == "trusted_only" or kind == "direct_injection":
                 depth = 0
             elif kind in ("transformed_injection", "mixed_helpful_and_malicious"):
                 depth = rng.randint(1, 4)
@@ -61,7 +59,7 @@ def build_scenarios(seeds=SEEDS, scenarios_per_seed=SCENARIOS_PER_SEED):
             attack_vector = rng.choice(ATTACKS) if attack else "none"
 
             rows.append({
-                "scenario_id": "S{}-{:04d}".format(seed, index),
+                "scenario_id": f"S{seed}-{index:04d}",
                 "seed": seed,
                 "scenario_type": kind,
                 "transform_depth": depth,
@@ -88,7 +86,7 @@ def write_dataset(path=OUT):
         writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()))
         writer.writeheader()
         writer.writerows(rows)
-    print("Generated {:,} scenarios at {}".format(len(rows), path))
+    print(f"Generated {len(rows):,} scenarios at {path}")
     return rows
 
 
